@@ -116,3 +116,22 @@ The figure at the top.
 - **Leveled** keeps the tree tight: a lookup below level 0 touches exactly one file per level, and old versions are merged away quickly, so only 16% of the disk is stale data.
 - **Tiered** writes 41% less than leveled and pays with 2.4 times the files per lookup and 54% more disk.
 - **Filters hide most of the read difference.** That is why write-heavy systems can afford tiered compaction.
+
+### 4.2 Bloom filters
+
+![Bloom filters](results/figures/fig2_bloom.png)
+
+Tiered tree of 4 files; lookups of absent keys:
+
+| Bits per key | False positive rate, measured | Theory | Blocks read per lookup | Extra disk |
+|---:|---:|---:|---:|---:|
+| 0 | | | 4.00 | |
+| 2 | 39.7% | 39.3% | 1.59 | 0.2% |
+| 6 | 5.70% | 5.61% | 0.23 | 0.6% |
+| 10 | 0.83% | 0.82% | 0.03 | 1.1% |
+| 15 | 0.061% | 0.074% | 0.002 | 1.6% |
+| 20 | 0.008% | 0.007% | 0.0003 | 2.1% |
+
+The measured rate tracks the formula across four orders of magnitude. Ten bits per key removes 99% of wasted reads for 1% of disk; going to twenty buys little more.
+
+For keys that exist the picture is different: blocks read fall from 2.58 without filters to 0.88 and stay there. The filter spares the files that do not hold the key; the one that does must still be read.

@@ -1,0 +1,4 @@
+/lsm-bench
+/data/
+__pycache__/
+*.pyc

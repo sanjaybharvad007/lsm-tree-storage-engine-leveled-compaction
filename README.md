@@ -45,3 +45,36 @@ No dependencies beyond the Go standard library. About 2,000 lines including test
 | 7 | **Forcing every write to disk costs 35×**: 521,000 writes per second with a buffered log, 14,900 with a sync per write. | §4.5 |
 
 ---
+
+## 2. How it works
+
+```
+Put(key, value)
+   |
+   v
+write-ahead log  ->  memtable (skiplist, in memory)
+                         | full
+                         v
+                    level 0: sorted table files, newest first, may overlap
+                         | compaction
+                         v
+                    level 1, 2, ...: larger, older
+```
+
+**Write path.** A write is appended to the log, then inserted into the memtable. Nothing else. When the memtable reaches 1 MB it is written out as a sorted table file, the manifest is updated, and the log is emptied.
+
+**Sorted tables** (`internal/sstable`) are immutable. Entries are packed into 4 KB blocks, each with a CRC-32. An index of each block's last key and a Bloom filter over all keys are loaded into memory when the table is opened, so a lookup costs at most one block read per table, and usually none if the key is not there. Format: [`docs/FORMAT.md`](docs/FORMAT.md).
+
+**Read path.** Newest data first: memtable, then level 0 from newest file to oldest, then deeper levels. The first table that has the key answers; a tombstone means "deleted".
+
+**Compaction** (`internal/lsm`) merges tables so reads do not have to check dozens of files.
+
+| Strategy | Rule | Character |
+|---|---|---|
+| leveled | Level 0 is merged into level 1 when it has 4 files. Each deeper level is one sorted run of non-overlapping 2 MB files and may be 10 times larger than the one above; when a level is over its limit, one file is merged into the overlapping files below. | Few files per lookup, little wasted space, data rewritten often |
+| tiered | When a level has 4 files, merge them into one file on the next level. | Data rewritten once per level, more files per lookup, more stale data |
+| none | Never merge. | Baseline |
+
+**Recovery.** The manifest (a small JSON file, replaced atomically by rename) lists the live tables. On open: load it, delete table files it does not mention (left by an interrupted compaction), replay the log into a fresh memtable. A record with a bad checksum or cut short ends the replay.
+
+---

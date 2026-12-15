@@ -197,3 +197,21 @@ The 35× gap is why databases offer group commit and why "durable" always needs 
 - **Single runs**; counters are deterministic, times are not.
 
 ---
+
+## 7. Reproducing
+
+Requirements: Go 1.22 or later. Python with matplotlib only to redraw figures.
+
+```bash
+go test ./...                       # 20 tests, about 8 seconds
+go run ./cmd/lsm-bench              # all experiments, about 100 seconds; writes to a temporary directory
+python3 scripts/report.py
+
+go run ./cmd/lsm-cli -dir ./data put name Ada
+go run ./cmd/lsm-cli -dir ./data get name
+go run ./cmd/lsm-cli -dir ./data stats
+```
+
+Byte and block counts reproduce exactly (the workload is seeded). Times depend on the machine.
+
+---

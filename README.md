@@ -183,3 +183,17 @@ The 35× gap is why databases offer group commit and why "durable" always needs 
 - **"Present key" lookups read fewer than one block on average**, which looked like a bug. Keys are drawn at random from a range of which 14% was never written, so 14% of those lookups are for absent keys and are stopped by the filters.
 
 ---
+
+## 6. Limitations
+
+- **Single-threaded and synchronous.** No concurrent readers or writers, and compaction runs inside the write that triggered it, so a write occasionally waits for a merge. Real engines compact in background threads and throttle writers; the stalls that causes are a major topic this project does not touch.
+- **No range scans or iterators** in the public interface, no snapshots, no transactions, no batch writes.
+- **No block cache and no compression.** Every block read goes to the operating system. Here that is the page cache, which is why times are microseconds.
+- **Data smaller than memory.** The largest experiment writes 91 MB. Behaviour on a disk-bound database (the case these engines exist for) is inferred from block counts, not timed.
+- **Tombstones are reclaimed only when ordinary compaction reaches them** or by a manual full compaction (§5).
+- **The manifest is rewritten whole** on every change, and directory entries are not synced after rename. A real engine appends to a manifest log and syncs the directory.
+- **Crash testing is by simulation**: tests reopen the directory without closing and tear the end off the log. The process was never actually killed mid-write, and no fault was injected during compaction other than leaving an orphan file.
+- **One workload**: uniform random keys, fixed-size values. Skewed and sequential workloads behave differently.
+- **Single runs**; counters are deterministic, times are not.
+
+---

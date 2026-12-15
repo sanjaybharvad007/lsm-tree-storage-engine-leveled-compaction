@@ -90,3 +90,29 @@ write-ahead log  ->  memtable (skiplist, in memory)
 Write amplification is table bytes written (flushes plus compactions) divided by key and value bytes the user wrote. Space amplification is table bytes on disk divided by the bytes of the distinct live keys and values.
 
 ---
+
+## 4. Results
+
+Full tables: [`results/tables.md`](results/tables.md).
+
+### 4.1 Compaction strategies
+
+The figure at the top.
+
+| | No compaction | Tiered | Leveled |
+|---|---:|---:|---:|
+| Write amplification | 1.02 | 2.71 | 4.61 |
+| Table files | 52 | 4 | 13 |
+| Disk space, MB | 46.7 | 36.1 | 23.5 |
+| Space amplification | 2.37 | 1.83 | 1.19 |
+| Writes per second | 609,000 | 383,000 | 300,000 |
+| **Absent key**: files considered | 52 | 4.0 | 1.7 |
+| Blocks read, no filters | 52.0 | 4.00 | 1.70 |
+| Blocks read, 10-bit filters | 0.42 | 0.03 | 0.01 |
+| **Key from the written range**: blocks read, no filters | 23.0 | 2.58 | 1.45 |
+| Blocks read, 10-bit filters | 1.05 | 0.88 | 0.87 |
+
+- **Without compaction** the database is 52 overlapping files holding every version ever written. Writing is as cheap as it can be and everything else is bad.
+- **Leveled** keeps the tree tight: a lookup below level 0 touches exactly one file per level, and old versions are merged away quickly, so only 16% of the disk is stale data.
+- **Tiered** writes 41% less than leveled and pays with 2.4 times the files per lookup and 54% more disk.
+- **Filters hide most of the read difference.** That is why write-heavy systems can afford tiered compaction.

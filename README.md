@@ -174,3 +174,12 @@ One knob slides the engine along the same trade: merge rarely and write less, re
 The 35× gap is why databases offer group commit and why "durable" always needs the question "after how long?". The sync figure is high for a real disk; this virtual disk may not truly flush on request, so take it as a lower bound on the cost.
 
 ---
+
+## 5. What did not work
+
+- **I expected deleting everything to shrink the database.** The test asserting that failed: 508 KB on disk after deleting all 595 KB of data and continuing to write elsewhere. A delete writes a tombstone at the top of the tree. The data it shadows sits levels below and is only removed when a compaction brings the two together, and nothing forces that: the levels in between were under their size limits. I added `CompactAll`, which merges everything and drops tombstones; after it the same database was under 2% of its original size. Production engines trigger compaction on tombstone density for this reason. This engine does not.
+- **The size ratio between levels was meant to be the leveled tuning knob.** Ratios of 4, 10 and 25 produced identical trees: with 46 MB of data and an 8 MB first level, the second level never fills at any of those ratios. The experiment is in the tables file; it shows nothing.
+- **A test claimed no compaction had run** when hundreds had. Counters restart at every open, and the test reopened the database just before checking.
+- **"Present key" lookups read fewer than one block on average**, which looked like a bug. Keys are drawn at random from a range of which 14% was never written, so 14% of those lookups are for absent keys and are stopped by the filters.
+
+---

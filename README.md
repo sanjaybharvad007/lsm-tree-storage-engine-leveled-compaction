@@ -162,3 +162,15 @@ Tiered, by how many files are merged at once (no filters, to expose the read cos
 | 8 | 1.84 | 10 | 10.0 |
 
 One knob slides the engine along the same trade: merge rarely and write less, read more.
+
+### 4.5 Durability
+
+| | |
+|---|---:|
+| Writes per second, log buffered | 521,000 |
+| Writes per second, log forced to disk on every write | 14,900 |
+| Recovery of 300,000 records (37 MB of log) | 142 ms |
+
+The 35× gap is why databases offer group commit and why "durable" always needs the question "after how long?". The sync figure is high for a real disk; this virtual disk may not truly flush on request, so take it as a lower bound on the cost.
+
+---

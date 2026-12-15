@@ -78,3 +78,15 @@ write-ahead log  ->  memtable (skiplist, in memory)
 **Recovery.** The manifest (a small JSON file, replaced atomically by rename) lists the live tables. On open: load it, delete table files it does not mention (left by an interrupted compaction), replay the log into a fresh memtable. A record with a bad checksum or cut short ends the replay.
 
 ---
+
+## 3. Setup
+
+- **Workload**: 400,000 writes of 100-byte random values to keys drawn at random from 200,000 (so most keys are overwritten; 173,000 distinct keys end up stored; 46 MB of keys and values written).
+- **Lookups**: 50,000 keys drawn from the written range (86% of which exist) and 50,000 keys guaranteed absent.
+- **Defaults**: 1 MB memtable, 4 KB blocks, 10 filter bits per key.
+- **What is measured**: counters first (bytes written, blocks read, files considered), because they do not depend on the machine. Times are given too, but every block read here is served from the operating system's page cache, so they say little about a database larger than memory.
+- **Machine**: 2 cores of an Intel Xeon at 2.3 GHz, Go 1.24, a cloud virtual disk.
+
+Write amplification is table bytes written (flushes plus compactions) divided by key and value bytes the user wrote. Space amplification is table bytes on disk divided by the bytes of the distinct live keys and values.
+
+---

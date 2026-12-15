@@ -150,3 +150,15 @@ For keys that exist the picture is different: blocks read fall from 2.58 without
 Every time the data outgrows the deepest level a new one appears and every byte gains another round of rewriting. Leveled pays more per level because a file merged into a level ten times larger drags the overlapping part of that level along with it.
 
 (The first row is below 1.0 because a key overwritten while still in the memtable is written to disk only once.)
+
+### 4.4 Tuning
+
+Tiered, by how many files are merged at once (no filters, to expose the read cost):
+
+| Files merged at once | Write amplification | Files | Blocks read, absent key |
+|---:|---:|---:|---:|
+| 2 | 4.87 | 3 | 3.0 |
+| 4 | 2.68 | 4 | 4.0 |
+| 8 | 1.84 | 10 | 10.0 |
+
+One knob slides the engine along the same trade: merge rarely and write less, read more.

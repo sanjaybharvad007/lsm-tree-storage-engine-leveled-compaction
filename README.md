@@ -215,3 +215,54 @@ go run ./cmd/lsm-cli -dir ./data stats
 Byte and block counts reproduce exactly (the workload is seeded). Times depend on the machine.
 
 ---
+
+## 8. Repository layout
+
+```
+internal/
+  bloom/       Bloom filter
+  skiplist/    the memtable
+  wal/         write-ahead log with checksums and torn-tail handling
+  sstable/     immutable sorted table: writer, reader, iterator
+  lsm/         the engine: write path, read path, flush, compaction, manifest, recovery
+cmd/
+  lsm-bench/   the experiments
+  lsm-cli/     put, get, del, stats, compact from the command line
+scripts/
+  report.py    figures and tables
+results/       measurements, tables, figures
+docs/
+  FORMAT.md          file formats
+  DESIGN.md          decisions and their reasons
+  EXPERIMENT_LOG.md  what was tried, in order
+```
+
+---
+
+## 9. Testing
+
+- **Model test.** 60,000 random puts, overwrites and deletes per strategy, checked key by key against a Go map, with the database closed and reopened four times and a tiny memtable so that hundreds of flushes and compactions happen. Structure is checked each time (leveled levels are sorted and non-overlapping; metadata matches files).
+- **Crash recovery.** Reopen without closing, with the unsynced end of the log cut off: every synced write is there, the torn one is not.
+- **Orphans.** A table file the manifest does not list is deleted on open.
+- **Deletes.** Deleted keys stay deleted through flushes and full compaction; space is reclaimed by full compaction.
+- **Trade-offs.** Tiered writes less than leveled; leveled reads fewer blocks; filters cut absent-key reads by more than 10×.
+- **Tables.** Every key found, absent keys not found, iteration in order, out-of-order writes rejected, a flipped byte and a truncated file detected.
+- **Log.** Round trip; torn tail at three cut points; corruption mid-file stops replay; reset.
+- **Filter.** No false negatives; false positive rate near theory.
+- **Memtable.** Agrees with a map; stays sorted; size accounting.
+
+---
+
+## 10. References
+
+- O'Neil, Cheng, Gawlick, O'Neil. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996.
+- Chang, Dean, Ghemawat, et al. *Bigtable: A Distributed Storage System for Structured Data.* OSDI 2006.
+- Ghemawat, Dean. *LevelDB.* github.com/google/leveldb. (Implementation notes on the table format and leveled compaction.)
+- Bloom. *Space/Time Trade-offs in Hash Coding with Allowable Errors.* Communications of the ACM, 1970.
+- Pugh. *Skip Lists: A Probabilistic Alternative to Balanced Trees.* Communications of the ACM, 1990.
+- Dayan, Athanassoulis, Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD 2017.
+- Luo, Carey. *LSM-based Storage Techniques: A Survey.* VLDB Journal, 2020.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -135,3 +135,18 @@ Tiered tree of 4 files; lookups of absent keys:
 The measured rate tracks the formula across four orders of magnitude. Ten bits per key removes 99% of wasted reads for 1% of disk; going to twenty buys little more.
 
 For keys that exist the picture is different: blocks read fall from 2.58 without filters to 0.88 and stay there. The filter spares the files that do not hold the key; the one that does must still be read.
+
+### 4.3 Growth
+
+![Growth](results/figures/fig3_scaling.png)
+
+| Megabytes written | Leveled: write amplification | Files per level | Tiered: write amplification | Files per level |
+|---:|---:|---|---:|---|
+| 2.9 | 0.88 | 3 | 0.88 | 3 |
+| 11 | 2.42 | 1, 4 | 1.85 | 1, 3 |
+| 46 | 5.31 | 1, 4, 13 | 2.86 | 1, 1, 3 |
+| 91 | 6.99 | 1, 4, 29 | 3.42 | 1, 2, 2, 1 |
+
+Every time the data outgrows the deepest level a new one appears and every byte gains another round of rewriting. Leveled pays more per level because a file merged into a level ten times larger drags the overlapping part of that level along with it.
+
+(The first row is below 1.0 because a key overwritten while still in the memtable is written to disk only once.)

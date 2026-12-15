@@ -1,0 +1,796 @@
+{
+ "bloom": [
+  {
+   "bits_per_key": 0,
+   "filter_space_percent": 0,
+   "read_absent": {
+    "micros_per_get": 14.991686040000001,
+    "block_reads_per_get": 3.99984,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0
+   },
+   "read_present": {
+    "micros_per_get": 8.42829884,
+    "block_reads_per_get": 2.58232,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "table_mb": 35.713307,
+   "tables": 4
+  },
+  {
+   "bits_per_key": 2,
+   "filter_space_percent": 0.21244182175568338,
+   "read_absent": {
+    "micros_per_get": 6.1974457,
+    "block_reads_per_get": 1.58858,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0.39716088643545744
+   },
+   "read_present": {
+    "micros_per_get": 5.9619586,
+    "block_reads_per_get": 1.54204,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "table_mb": 35.789177,
+   "tables": 4,
+   "theory_false_positive_rate": 0.3934693402873666
+  },
+  {
+   "bits_per_key": 4,
+   "filter_space_percent": 0.42486684305096695,
+   "read_absent": {
+    "micros_per_get": 2.87128276,
+    "block_reads_per_get": 0.57508,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0.1437757510300412
+   },
+   "read_present": {
+    "micros_per_get": 5.48483234,
+    "block_reads_per_get": 1.11528,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "table_mb": 35.865041,
+   "tables": 4,
+   "theory_false_positive_rate": 0.14689159766038104
+  },
+  {
+   "bits_per_key": 6,
+   "filter_space_percent": 0.6372918643462505,
+   "read_absent": {
+    "micros_per_get": 1.32093,
+    "block_reads_per_get": 0.22806,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0.05701728069122765
+   },
+   "read_present": {
+    "micros_per_get": 4.26740298,
+    "block_reads_per_get": 0.96292,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "table_mb": 35.940905,
+   "tables": 4,
+   "theory_false_positive_rate": 0.05605667084034329
+  },
+  {
+   "bits_per_key": 8,
+   "filter_space_percent": 0.8497112854880675,
+   "read_absent": {
+    "micros_per_get": 0.69387738,
+    "block_reads_per_get": 0.08422,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0.021055842233689347
+   },
+   "read_present": {
+    "micros_per_get": 4.27190534,
+    "block_reads_per_get": 0.90206,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "table_mb": 36.016767,
+   "tables": 4,
+   "theory_false_positive_rate": 0.02157714146321926
+  },
+  {
+   "bits_per_key": 10,
+   "filter_space_percent": 1.0621419069368176,
+   "read_absent": {
+    "micros_per_get": 0.5691153999999999,
+    "block_reads_per_get": 0.03302,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0.008255330213208529
+   },
+   "read_present": {
+    "micros_per_get": 4.28588048,
+    "block_reads_per_get": 0.88002,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "table_mb": 36.092633,
+   "tables": 4,
+   "theory_false_positive_rate": 0.008193722065862413
+  },
+  {
+   "bits_per_key": 15,
+   "filter_space_percent": 1.5932044601750266,
+   "read_absent": {
+    "micros_per_get": 0.4509148,
+    "block_reads_per_get": 0.00242,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0.0006050242009680388
+   },
+   "read_present": {
+    "micros_per_get": 4.30643338,
+    "block_reads_per_get": 0.86726,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "table_mb": 36.282293,
+   "tables": 4,
+   "theory_false_positive_rate": 0.0007439919808233716
+  },
+  {
+   "bits_per_key": 20,
+   "filter_space_percent": 2.1242670134132355,
+   "read_absent": {
+    "micros_per_get": 0.42309386,
+    "block_reads_per_get": 0.00032,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0.00008000320012800512
+   },
+   "read_present": {
+    "micros_per_get": 6.13206726,
+    "block_reads_per_get": 0.86592,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "table_mb": 36.471953,
+   "tables": 4,
+   "theory_false_positive_rate": 0.00006713708129260063
+  }
+ ],
+ "durability": {
+  "buffered_writes_per_second": 520964.4495031829,
+  "recovery_log_mb": 37.2,
+  "recovery_records": 300000,
+  "recovery_seconds": 0.142185747,
+  "sync_every_write_writes_per_second": 14916.119908211867
+ },
+ "knobs": [
+  {
+   "compact_mb": 175.875857,
+   "compactions": 49,
+   "distinct_keys": 172966,
+   "flush_mb": 46.172839,
+   "flushes": 52,
+   "knob": "files merged at once",
+   "levels": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "load_seconds": 1.427425565,
+   "read_absent": {
+    "micros_per_get": 13.55499495,
+    "block_reads_per_get": 2.99985,
+    "tables_probed_per_get": 2.99985,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 1.5557185866160492,
+   "strategy": "tiered",
+   "table_mb": 30.675852,
+   "tables": 3,
+   "user_mb": 45.6,
+   "value": 2,
+   "write_amplification": 4.869488947368421,
+   "writes": 400000,
+   "writes_per_second": 280224.76954866643
+  },
+  {
+   "compact_mb": 76.247236,
+   "compactions": 16,
+   "distinct_keys": 172966,
+   "flush_mb": 46.172839,
+   "flushes": 52,
+   "knob": "files merged at once",
+   "levels": [
+    0,
+    1,
+    3
+   ],
+   "load_seconds": 1.27335306,
+   "read_absent": {
+    "micros_per_get": 17.24654675,
+    "block_reads_per_get": 3.9998,
+    "tables_probed_per_get": 3.9998,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 1.8111919267776184,
+   "strategy": "tiered",
+   "table_mb": 35.713307,
+   "tables": 4,
+   "user_mb": 45.6,
+   "value": 4,
+   "write_amplification": 2.6846507675438596,
+   "writes": 400000,
+   "writes_per_second": 314131.2590869338
+  },
+  {
+   "compact_mb": 37.621228,
+   "compactions": 6,
+   "distinct_keys": 172966,
+   "flush_mb": 46.172839,
+   "flushes": 52,
+   "knob": "files merged at once",
+   "levels": [
+    4,
+    6
+   ],
+   "load_seconds": 1.212584429,
+   "read_absent": {
+    "micros_per_get": 37.01487905,
+    "block_reads_per_get": 9.998,
+    "tables_probed_per_get": 9.998,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 2.072803426938587,
+   "strategy": "tiered",
+   "table_mb": 40.871795,
+   "tables": 10,
+   "user_mb": 45.6,
+   "value": 8,
+   "write_amplification": 1.8375891885964912,
+   "writes": 400000,
+   "writes_per_second": 329873.937380075
+  },
+  {
+   "compact_mb": 159.335497,
+   "compactions": 24,
+   "distinct_keys": 172966,
+   "flush_mb": 46.172839,
+   "flushes": 52,
+   "knob": "size ratio between levels",
+   "levels": [
+    0,
+    4,
+    8
+   ],
+   "load_seconds": 1.277123619,
+   "read_absent": {
+    "micros_per_get": 6.3008679,
+    "block_reads_per_get": 1.7087,
+    "tables_probed_per_get": 1.7087,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 1.2280256478760352,
+   "strategy": "leveled",
+   "table_mb": 24.214362,
+   "tables": 12,
+   "user_mb": 45.6,
+   "value": 4,
+   "write_amplification": 4.506761754385965,
+   "writes": 400000,
+   "writes_per_second": 313203.8230670292
+  },
+  {
+   "compact_mb": 159.335497,
+   "compactions": 24,
+   "distinct_keys": 172966,
+   "flush_mb": 46.172839,
+   "flushes": 52,
+   "knob": "size ratio between levels",
+   "levels": [
+    0,
+    4,
+    8
+   ],
+   "load_seconds": 1.536297066,
+   "read_absent": {
+    "micros_per_get": 8.078777650000001,
+    "block_reads_per_get": 1.7087,
+    "tables_probed_per_get": 1.7087,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 1.2280256478760352,
+   "strategy": "leveled",
+   "table_mb": 24.214362,
+   "tables": 12,
+   "user_mb": 45.6,
+   "value": 10,
+   "write_amplification": 4.506761754385965,
+   "writes": 400000,
+   "writes_per_second": 260366.31121184476
+  },
+  {
+   "compact_mb": 159.335497,
+   "compactions": 24,
+   "distinct_keys": 172966,
+   "flush_mb": 46.172839,
+   "flushes": 52,
+   "knob": "size ratio between levels",
+   "levels": [
+    0,
+    4,
+    8
+   ],
+   "load_seconds": 1.590996262,
+   "read_absent": {
+    "micros_per_get": 6.33943215,
+    "block_reads_per_get": 1.7087,
+    "tables_probed_per_get": 1.7087,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 1.2280256478760352,
+   "strategy": "leveled",
+   "table_mb": 24.214362,
+   "tables": 12,
+   "user_mb": 45.6,
+   "value": 25,
+   "write_amplification": 4.506761754385965,
+   "writes": 400000,
+   "writes_per_second": 251414.795593027
+  }
+ ],
+ "scaling": [
+  {
+   "compact_mb": 0,
+   "compactions": 0,
+   "distinct_keys": 15784,
+   "flush_mb": 2.517764,
+   "flushes": 3,
+   "levels": [
+    3
+   ],
+   "load_seconds": 0.067187578,
+   "read_absent": {
+    "micros_per_get": 0.58468135,
+    "block_reads_per_get": 0.02305,
+    "tables_probed_per_get": 2.9985,
+    "filter_false_positive_rate": 0.007687176921794231
+   },
+   "space_amplification": 1.3992428486319701,
+   "strategy": "tiered",
+   "table_mb": 2.517764,
+   "tables": 3,
+   "user_mb": 2.85,
+   "write_amplification": 0.8834259649122806,
+   "writes": 25000,
+   "writes_per_second": 372092.59128227545
+  },
+  {
+   "compact_mb": 2.874567,
+   "compactions": 1,
+   "distinct_keys": 31686,
+   "flush_mb": 5.483824,
+   "flushes": 7,
+   "levels": [
+    3,
+    1
+   ],
+   "load_seconds": 0.159961544,
+   "read_absent": {
+    "micros_per_get": 0.67468335,
+    "block_reads_per_get": 0.0337,
+    "tables_probed_per_get": 3.99345,
+    "filter_false_positive_rate": 0.008438818565400843
+   },
+   "space_amplification": 1.3131968737092368,
+   "strategy": "tiered",
+   "table_mb": 4.743535,
+   "tables": 4,
+   "user_mb": 5.7,
+   "write_amplification": 1.4663843859649124,
+   "writes": 50000,
+   "writes_per_second": 312575.12743187824
+  },
+  {
+   "compact_mb": 9.675866,
+   "compactions": 3,
+   "distinct_keys": 63184,
+   "flush_mb": 11.444094,
+   "flushes": 13,
+   "levels": [
+    1,
+    3
+   ],
+   "load_seconds": 0.392539178,
+   "read_absent": {
+    "micros_per_get": 0.7848520499999999,
+    "block_reads_per_get": 0.0323,
+    "tables_probed_per_get": 3.99945,
+    "filter_false_positive_rate": 0.008076110465188963
+   },
+   "space_amplification": 1.4265481378807872,
+   "strategy": "tiered",
+   "table_mb": 10.275392,
+   "tables": 4,
+   "user_mb": 11.4,
+   "write_amplification": 1.8526280701754385,
+   "writes": 100000,
+   "writes_per_second": 254751.6416310425
+  },
+  {
+   "compact_mb": 31.475822,
+   "compactions": 7,
+   "distinct_keys": 126662,
+   "flush_mb": 23.339704,
+   "flushes": 26,
+   "levels": [
+    2,
+    2,
+    1
+   ],
+   "load_seconds": 0.794772594,
+   "read_absent": {
+    "micros_per_get": 0.6233607,
+    "block_reads_per_get": 0.03715,
+    "tables_probed_per_get": 4.99915,
+    "filter_false_positive_rate": 0.00743126331476351
+   },
+   "space_amplification": 1.3485609719139238,
+   "strategy": "tiered",
+   "table_mb": 19.472503,
+   "tables": 5,
+   "user_mb": 22.8,
+   "write_amplification": 2.4041897368421052,
+   "writes": 200000,
+   "writes_per_second": 251644.30871153064
+  },
+  {
+   "compact_mb": 83.374175,
+   "compactions": 16,
+   "distinct_keys": 252722,
+   "flush_mb": 47.130164,
+   "flushes": 53,
+   "levels": [
+    1,
+    1,
+    3
+   ],
+   "load_seconds": 1.27376759,
+   "read_absent": {
+    "micros_per_get": 0.7902012999999999,
+    "block_reads_per_get": 0.0412,
+    "tables_probed_per_get": 4.9981,
+    "filter_false_positive_rate": 0.008243132390308317
+   },
+   "space_amplification": 1.43558829707756,
+   "strategy": "tiered",
+   "table_mb": 41.359741,
+   "tables": 5,
+   "user_mb": 45.6,
+   "write_amplification": 2.86193725877193,
+   "writes": 400000,
+   "writes_per_second": 314029.0294244337
+  },
+  {
+   "compact_mb": 217.011883,
+   "compactions": 33,
+   "distinct_keys": 506023,
+   "flush_mb": 94.707306,
+   "flushes": 105,
+   "levels": [
+    1,
+    2,
+    2,
+    1
+   ],
+   "load_seconds": 2.201049435,
+   "read_absent": {
+    "micros_per_get": 0.6630495999999999,
+    "block_reads_per_get": 0.0478,
+    "tables_probed_per_get": 5.9993,
+    "filter_false_positive_rate": 0.007967596219558948
+   },
+   "space_amplification": 1.357247474119736,
+   "strategy": "tiered",
+   "table_mb": 78.295022,
+   "tables": 6,
+   "user_mb": 91.2,
+   "write_amplification": 3.417973563596491,
+   "writes": 800000,
+   "writes_per_second": 363462.98600967135
+  },
+  {
+   "compact_mb": 0,
+   "compactions": 0,
+   "distinct_keys": 15784,
+   "flush_mb": 2.517764,
+   "flushes": 3,
+   "levels": [
+    3
+   ],
+   "load_seconds": 0.044706803,
+   "read_absent": {
+    "micros_per_get": 0.34431225,
+    "block_reads_per_get": 0.02305,
+    "tables_probed_per_get": 2.9985,
+    "filter_false_positive_rate": 0.007687176921794231
+   },
+   "space_amplification": 1.3992428486319701,
+   "strategy": "leveled",
+   "table_mb": 2.517764,
+   "tables": 3,
+   "user_mb": 2.85,
+   "write_amplification": 0.8834259649122806,
+   "writes": 25000,
+   "writes_per_second": 559199.0104951141
+  },
+  {
+   "compact_mb": 2.874437,
+   "compactions": 1,
+   "distinct_keys": 31686,
+   "flush_mb": 5.483824,
+   "flushes": 7,
+   "levels": [
+    3,
+    2
+   ],
+   "load_seconds": 0.097275137,
+   "read_absent": {
+    "micros_per_get": 0.44059175000000006,
+    "block_reads_per_get": 0.03275,
+    "tables_probed_per_get": 3.9932,
+    "filter_false_positive_rate": 0.008201442452168686
+   },
+   "space_amplification": 1.313160884601202,
+   "strategy": "leveled",
+   "table_mb": 4.743405,
+   "tables": 5,
+   "user_mb": 5.7,
+   "write_amplification": 1.4663615789473685,
+   "writes": 50000,
+   "writes_per_second": 514005.958172025
+  },
+  {
+   "compact_mb": 16.093151,
+   "compactions": 3,
+   "distinct_keys": 63184,
+   "flush_mb": 11.444094,
+   "flushes": 13,
+   "levels": [
+    1,
+    4
+   ],
+   "load_seconds": 0.262085123,
+   "read_absent": {
+    "micros_per_get": 0.30274650000000003,
+    "block_reads_per_get": 0.01635,
+    "tables_probed_per_get": 1.9996,
+    "filter_false_positive_rate": 0.008176635327065413
+   },
+   "space_amplification": 1.0940520973553154,
+   "strategy": "leveled",
+   "table_mb": 7.880431,
+   "tables": 5,
+   "user_mb": 11.4,
+   "write_amplification": 2.415547807017544,
+   "writes": 100000,
+   "writes_per_second": 381555.42312105984
+  },
+  {
+   "compact_mb": 55.405868,
+   "compactions": 10,
+   "distinct_keys": 126662,
+   "flush_mb": 23.339704,
+   "flushes": 26,
+   "levels": [
+    2,
+    4,
+    4
+   ],
+   "load_seconds": 0.593391714,
+   "read_absent": {
+    "micros_per_get": 0.46804815,
+    "block_reads_per_get": 0.0254,
+    "tables_probed_per_get": 3.60115,
+    "filter_false_positive_rate": 0.007053302417283368
+   },
+   "space_amplification": 1.2273819229351108,
+   "strategy": "leveled",
+   "table_mb": 17.722742,
+   "tables": 10,
+   "user_mb": 22.8,
+   "write_amplification": 3.4537531578947367,
+   "writes": 200000,
+   "writes_per_second": 337045.48830285826
+  },
+  {
+   "compact_mb": 194.869983,
+   "compactions": 29,
+   "distinct_keys": 252722,
+   "flush_mb": 47.130164,
+   "flushes": 53,
+   "levels": [
+    1,
+    4,
+    13
+   ],
+   "load_seconds": 1.5332309830000002,
+   "read_absent": {
+    "micros_per_get": 0.4397442,
+    "block_reads_per_get": 0.02005,
+    "tables_probed_per_get": 2.65915,
+    "filter_false_positive_rate": 0.007540003384540172
+   },
+   "space_amplification": 1.1169074971360944,
+   "strategy": "leveled",
+   "table_mb": 32.178449,
+   "tables": 18,
+   "user_mb": 45.6,
+   "write_amplification": 5.307020767543859,
+   "writes": 400000,
+   "writes_per_second": 260886.97947998613
+  },
+  {
+   "compact_mb": 542.952951,
+   "compactions": 66,
+   "distinct_keys": 506023,
+   "flush_mb": 94.707306,
+   "flushes": 105,
+   "levels": [
+    1,
+    4,
+    29
+   ],
+   "load_seconds": 3.316775615,
+   "read_absent": {
+    "micros_per_get": 0.56242725,
+    "block_reads_per_get": 0.01945,
+    "tables_probed_per_get": 2.60825,
+    "filter_false_positive_rate": 0.00745710725582287
+   },
+   "space_amplification": 1.1113458506896106,
+   "strategy": "leveled",
+   "table_mb": 64.109788,
+   "tables": 34,
+   "user_mb": 91.2,
+   "write_amplification": 6.991888782894737,
+   "writes": 800000,
+   "writes_per_second": 241198.10709594836
+  }
+ ],
+ "strategies": [
+  {
+   "compact_mb": 0,
+   "compactions": 0,
+   "distinct_keys": 172966,
+   "flush_mb": 46.663373,
+   "flushes": 52,
+   "levels": [
+    52
+   ],
+   "load_seconds": 0.656640665,
+   "read_absent": {
+    "micros_per_get": 4.02289722,
+    "block_reads_per_get": 0.41982,
+    "tables_probed_per_get": 51.9814,
+    "filter_false_positive_rate": 0.008076350386869149
+   },
+   "read_absent_no_filter": {
+    "micros_per_get": 188.8370557,
+    "block_reads_per_get": 51.9814,
+    "tables_probed_per_get": 51.9814,
+    "filter_false_positive_rate": 0
+   },
+   "read_present": {
+    "micros_per_get": 5.41216924,
+    "block_reads_per_get": 1.04926,
+    "tables_probed_per_get": 23.0087,
+    "filter_false_positive_rate": 0
+   },
+   "read_present_no_filter": {
+    "micros_per_get": 96.17048602,
+    "block_reads_per_get": 23.0087,
+    "tables_probed_per_get": 23.0087,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 2.3665219368739137,
+   "strategy": "none",
+   "table_mb": 46.663373,
+   "tables": 52,
+   "user_mb": 45.6,
+   "write_amplification": 1.0233195833333333,
+   "writes": 400000,
+   "writes_per_second": 609161.176455619
+  },
+  {
+   "compact_mb": 77.057136,
+   "compactions": 16,
+   "distinct_keys": 172966,
+   "flush_mb": 46.663373,
+   "flushes": 52,
+   "levels": [
+    0,
+    1,
+    3
+   ],
+   "load_seconds": 1.043773717,
+   "read_absent": {
+    "micros_per_get": 0.47475702000000003,
+    "block_reads_per_get": 0.03302,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0.008255330213208529
+   },
+   "read_absent_no_filter": {
+    "micros_per_get": 14.107657860000002,
+    "block_reads_per_get": 3.99984,
+    "tables_probed_per_get": 3.99984,
+    "filter_false_positive_rate": 0
+   },
+   "read_present": {
+    "micros_per_get": 3.89528358,
+    "block_reads_per_get": 0.88002,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "read_present_no_filter": {
+    "micros_per_get": 9.465938640000001,
+    "block_reads_per_get": 2.58232,
+    "tables_probed_per_get": 2.58232,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 1.83042935524698,
+   "strategy": "tiered",
+   "table_mb": 36.092633,
+   "tables": 4,
+   "user_mb": 45.6,
+   "write_amplification": 2.7131690570175437,
+   "writes": 400000,
+   "writes_per_second": 383224.82496462396
+  },
+  {
+   "compact_mb": 163.756319,
+   "compactions": 25,
+   "distinct_keys": 172966,
+   "flush_mb": 46.663373,
+   "flushes": 52,
+   "levels": [
+    0,
+    4,
+    9
+   ],
+   "load_seconds": 1.334484491,
+   "read_absent": {
+    "micros_per_get": 0.31447052000000003,
+    "block_reads_per_get": 0.01296,
+    "tables_probed_per_get": 1.67512,
+    "filter_false_positive_rate": 0.007736759157552892
+   },
+   "read_absent_no_filter": {
+    "micros_per_get": 6.55013588,
+    "block_reads_per_get": 1.70474,
+    "tables_probed_per_get": 1.70474,
+    "filter_false_positive_rate": 0
+   },
+   "read_present": {
+    "micros_per_get": 3.28802902,
+    "block_reads_per_get": 0.87114,
+    "tables_probed_per_get": 1.4994,
+    "filter_false_positive_rate": 0
+   },
+   "read_present_no_filter": {
+    "micros_per_get": 5.186116899999999,
+    "block_reads_per_get": 1.4507,
+    "tables_probed_per_get": 1.4507,
+    "filter_false_positive_rate": 0
+   },
+   "space_amplification": 1.1897338712344034,
+   "strategy": "leveled",
+   "table_mb": 23.45932,
+   "tables": 13,
+   "user_mb": 45.6,
+   "write_amplification": 4.6144669298245615,
+   "writes": 400000,
+   "writes_per_second": 299741.2129535194
+  }
+ ],
+ "value_bytes": 100,
+ "writes": 400000
+}
